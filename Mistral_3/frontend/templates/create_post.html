@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Reblet - Nový příspěvek{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Vytvořit nový příspěvek</h1>
+    
+    <form id="create-post-form" class="post-form" method="POST" action="/posts" data-use-ajax="true">
+        <div class="form-group">
+            <label for="author">Vaše přezdívka *</label>
+            <input type="text" id="author" name="author" required placeholder="Zadejte svou přezdívku" maxlength="50">
+        </div>
+        
+        <div class="form-group">
+            <label for="title">Titulek *</label>
+            <input type="text" id="title" name="title" required placeholder="Zadejte titulek příspěvku" maxlength="300">
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Obsah *</label>
+            <textarea id="content" name="content" required placeholder="Zadejte obsah příspěvku..." rows="10" maxlength="10000"></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publikovat</button>
+            <a href="/" class="btn btn-secondary">Zrušit</a>
+        </div>
+    </form>
+</div>
+
+
+{% endblock %}

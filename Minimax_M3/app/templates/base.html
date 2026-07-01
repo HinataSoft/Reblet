@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Reblet{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>%F0%9F%93%9D</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">📜 Reblet</a>
+    {% block topnav %}{% endblock %}
+    <form class="nick-form" method="post" action="/nick">
+      {% if nick %}
+        <span class="hello">Hi, <b>{{ nick }}</b></span>
+        <input name="nick" placeholder="Change nickname" maxlength="32">
+      {% else %}
+        <input name="nick" placeholder="Pick a nickname" maxlength="32" required>
+      {% endif %}
+      <button type="submit">Save</button>
+    </form>
+  </header>
+
+  {% if not nick %}
+    <div class="banner">
+      Welcome! Pick a nickname in the top-right to start posting and voting.
+    </div>
+  {% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>Reblet demo · one Docker container · SQLite</span>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

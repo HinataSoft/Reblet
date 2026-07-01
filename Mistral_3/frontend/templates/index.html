@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Reblet - Domů{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="sort-controls">
+        <span>Řadit podle:</span>
+        <a href="/?sort=new" class="sort-link {% if sort_by == 'new' %}active{% endif %}">Nejnovější</a>
+        <a href="/?sort=top" class="sort-link {% if sort_by == 'top' %}active{% endif %}">Nejlepší</a>
+    </div>
+    <form method="GET" action="/search" class="search-form-header" data-no-ajax="true" data-use-ajax="false">
+        <div class="search-input-group">
+            <input type="text" name="q" placeholder="Hledat příspěvky..." required>
+            <button type="submit" class="btn btn-primary">Hledat</button>
+        </div>
+    </form>
+
+    {% if posts %}
+        <div class="posts-list">
+            {% for post in posts %}
+                <article class="post-card" data-post-id="{{ post.id }}">
+                    <div class="post-header">
+                        <span class="post-author">{{ post.author }}</span>
+                        <span class="post-time">{{ post.created_at | format_datetime }}</span>
+                    </div>
+                    <h2 class="post-title">
+                        <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+                    </h2>
+                    <div class="post-content">
+                        <p>{{ post.content }}</p>
+                    </div>
+                    <div class="post-footer">
+                        <div class="post-stats">
+                            <span class="score {% if post.score > 0 %}positive{% elif post.score < 0 %}negative{% endif %}">
+                                {{ post.score }}
+                            </span>
+                            <span class="comment-count">{{ post.comment_count }} komentářů</span>
+                        </div>
+                        <div class="post-actions">
+                            <button class="btn btn-upvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="1" title="Hlasovat nahoru">
+                                <span class="arrow">▲</span>
+                            </button>
+                            <button class="btn btn-downvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="-1" title="Hlasovat dolů">
+                                <span class="arrow">▼</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Zatím tu nejsou žádné příspěvky. Buďte první!</p>
+            <a href="/create" class="btn btn-primary">Vytvořit příspěvek</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

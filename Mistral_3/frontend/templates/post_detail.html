@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Reblet - {{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="post-detail" data-post-id="{{ post.id }}">
+        <div class="post-header">
+            <span class="post-author">{{ post.author }}</span>
+            <span class="post-time">{{ post.created_at | format_datetime }}</span>
+        </div>
+        
+        <h1 class="post-title">{{ post.title }}</h1>
+        
+        <div class="post-content">
+            <p>{{ post.content }}</p>
+        </div>
+        
+        <div class="post-footer">
+            <div class="post-stats">
+                <span class="score {% if post.score > 0 %}positive{% elif post.score < 0 %}negative{% endif %}">
+                    {{ post.score }}
+                </span>
+                <span class="comment-count">{{ post.comment_count }} komentářů</span>
+            </div>
+            <div class="post-actions">
+                <button class="btn btn-upvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="1" title="Hlasovat nahoru">
+                    <span class="arrow">▲</span>
+                </button>
+                <button class="btn btn-downvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="-1" title="Hlasovat dolů">
+                    <span class="arrow">▼</span>
+                </button>
+            </div>
+        </div>
+    </article>
+
+    <section class="comments-section">
+        <h2>Komentáře</h2>
+        
+        <div class="comment-form-container">
+            <h3>Přidat komentář</h3>
+            <form id="create-comment-form" class="comment-form" data-use-ajax="true">
+                <div class="form-group">
+                    <label for="comment-author">Vaše přezdívka *</label>
+                    <input type="text" id="comment-author" name="author" required placeholder="Zadejte svou přezdívku" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="comment-content">Komentář *</label>
+                    <textarea id="comment-content" name="content" required placeholder="Zadejte svůj komentář..." rows="4" maxlength="5000"></textarea>
+                </div>
+                <input type="hidden" name="post_id" value="{{ post.id }}">
+                <button type="submit" class="btn btn-primary">Odeslat komentář</button>
+            </form>
+        </div>
+
+        {% if comments %}
+            <div class="comments-list">
+                {% for comment in comments %}
+                    <article class="comment" data-comment-id="{{ comment.id }}">
+                        <div class="comment-header">
+                            <span class="comment-author">{{ comment.author }}</span>
+                            <span class="comment-time">{{ comment.created_at | format_datetime }}</span>
+                        </div>
+                        <div class="comment-content">
+                            <p>{{ comment.content }}</p>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-stats">
+                                <span class="score {% if comment.score > 0 %}positive{% elif comment.score < 0 %}negative{% endif %}">
+                                    {{ comment.score }}
+                                </span>
+                            </div>
+                            <div class="comment-actions">
+                                <button class="btn btn-upvote vote-btn" data-type="comment" data-id="{{ comment.id }}" data-direction="1" title="Hlasovat nahoru">
+                                    <span class="arrow">▲</span>
+                                </button>
+                                <button class="btn btn-downvote vote-btn" data-type="comment" data-id="{{ comment.id }}" data-direction="-1" title="Hlasovat dolů">
+                                    <span class="arrow">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>Zatím tu nejsou žádné komentáře. Buďte první!</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+
+<script>
+// Comment form handling
+document.getElementById('create-comment-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    const postId = {{ post.id }};
+    
+    try {
+        const response = await fetch('/posts/' + postId + '/comments', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            if (result.success) {
+                window.location.reload();
+            }
+        } else {
+            const error = await response.json();
+            alert(error.detail || 'Došlo k chybě při přidávání komentáře');
+        }
+    } catch (err) {
+        alert('Došlo k chybě při odesílání. Zkuste to prosím znovu.');
+    }
+});
+</script>
+{% endblock %}

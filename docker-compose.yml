@@ -1,0 +1,21 @@
+services:
+  opus:
+    image: hinatasoft/reblet:opus
+    container_name: reblet-opus
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+
+  minimax:
+    image: hinatasoft/reblet:minimax
+    container_name: reblet-minimax
+    restart: unless-stopped
+    ports:
+      - "8002:8000"
+
+  mistral:
+    image: hinatasoft/reblet:mistral
+    container_name: reblet-mistral
+    restart: unless-stopped
+    ports:
+      - "8003:8000"

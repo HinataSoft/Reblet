@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  reblet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reblet
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./reblet.db:/app/reblet.db
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # For development with auto-reload (optional)
+  reblet-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reblet-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./reblet.db:/app/reblet.db
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    profiles:
+      - dev

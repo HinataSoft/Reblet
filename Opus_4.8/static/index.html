@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reblet — a tiny Reddit-style board</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a href="#/" class="logo">🟠 Reblet</a>
+      <div class="who">
+        <span id="nick-label"></span>
+        <button id="change-nick" class="link">change</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <template id="tpl-post-row">
+    <article class="post">
+      <div class="votes">
+        <button class="up">▲</button>
+        <span class="score">0</span>
+        <button class="down">▼</button>
+      </div>
+      <div class="content">
+        <a class="title" href="#"></a>
+        <div class="meta"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}r/{{ reblet }} · Reblet{% endblock %}
+{% block topnav %}
+  <nav class="sort-tabs">
+    <a class="{{ 'active' if sort == 'hot' else '' }}" href="?sort=hot">Hot</a>
+    <a class="{{ 'active' if sort == 'new' else '' }}" href="?sort=new">New</a>
+    <a class="{{ 'active' if sort == 'top' else '' }}" href="?sort=top">Top</a>
+  </nav>
+{% endblock %}
+{% block content %}
+<header class="reblet-head">
+  <h1>r/{{ reblet }}</h1>
+  <p class="muted">{{ posts|length }} post{{ '' if posts|length == 1 else 's' }}</p>
+</header>
+
+<section class="composer">
+  <h3>Create a post</h3>
+  {% if not nick %}
+    <p class="muted">Set a nickname (top-right) to post.</p>
+  {% else %}
+    <form method="post" action="/r/{{ reblet }}/post">
+      <input name="title" placeholder="Title" maxlength="200" required>
+      <textarea name="body" placeholder="Text (optional)" maxlength="10000" rows="5"></textarea>
+      <button type="submit">Post</button>
+    </form>
+  {% endif %}
+</section>
+
+{% if posts %}
+  <ul class="post-list">
+    {% for p in posts %}
+      {% include "_post_card.html" %}
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No posts yet — be the first.</p>
+{% endif %}
+{% endblock %}

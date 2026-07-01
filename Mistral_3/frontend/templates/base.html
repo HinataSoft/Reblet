@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Reblet - Reddit-like posting service{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">
+                <a href="/">Reblet</a>
+            </h1>
+            <nav class="nav">
+                <a href="/" class="nav-link">Domů</a>
+                <a href="/create" class="nav-link">Nový příspěvek</a>
+                <a href="/search" class="nav-link">Hledat</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Reblet - Ukázková aplikace ve stylu Redditu | Žádná autentikace, každý si napíše svou přezdívku</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

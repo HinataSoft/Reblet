@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }} · r/{{ reblet }}{% endblock %}
+{% block content %}
+<a class="back" href="/r/{{ reblet }}">← back to r/{{ reblet }}</a>
+
+<article class="post-detail">
+  <div class="votes big" data-target="post" data-id="{{ post['id'] }}">
+    <button class="up{{ ' active' if post_vote == 1 else '' }}"   data-value="1"  aria-label="Upvote">▲</button>
+    <span class="score">{{ post['score'] }}</span>
+    <button class="down{{ ' active' if post_vote == -1 else '' }}" data-value="-1" aria-label="Downvote">▼</button>
+  </div>
+  <div>
+    <h1 class="post-title">{{ post['title'] }}</h1>
+    <div class="post-meta muted">
+      posted by <b>{{ post['author'] }}</b>
+      · {{ post['created_at'] | timeago }}
+      · <a href="/r/{{ reblet }}">r/{{ reblet }}</a>
+    </div>
+    {% if post['body'] %}
+      <div class="post-text">{{ post['body'] }}</div>
+    {% endif %}
+  </div>
+</article>
+
+<section class="comments">
+  <h2>{{ tree|length }} comment{{ '' if tree|length == 1 else 's' }}</h2>
+
+  {% if nick %}
+    <form class="composer inline" method="post"
+          action="/r/{{ reblet }}/comments/{{ post['id'] }}/comment">
+      <textarea name="body" rows="3" placeholder="Add a comment" maxlength="5000" required></textarea>
+      <button type="submit">Comment</button>
+    </form>
+  {% else %}
+    <p class="muted">Set a nickname to comment.</p>
+  {% endif %}
+
+  {% if tree %}
+    <ul class="comment-list">
+      {% for node in tree %}
+        {% include "_comment.html" %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No comments yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

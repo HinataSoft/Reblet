@@ -1,0 +1,16 @@
+{# Reusable post card. Expects `post` and (optionally) `vote` (1 / -1). #}
+<li class="post-card" id="post-{{ post['id'] }}">
+  <div class="votes" data-target="post" data-id="{{ post['id'] }}">
+    <button class="up{{ ' active' if vote == 1 else '' }}"   data-value="1"  aria-label="Upvote">▲</button>
+    <span class="score">{{ post['score'] }}</span>
+    <button class="down{{ ' active' if vote == -1 else '' }}" data-value="-1" aria-label="Downvote">▼</button>
+  </div>
+  <div class="post-body">
+    <a class="post-title" href="/r/{{ post['reblet'] }}/comments/{{ post['id'] }}">{{ post['title'] }}</a>
+    <div class="post-meta muted">
+      posted by <b>{{ post['author'] }}</b>
+      · {{ post['created_at'] | timeago }}
+      · <a href="/r/{{ post['reblet'] }}">r/{{ post['reblet'] }}</a>
+    </div>
+  </div>
+</li>

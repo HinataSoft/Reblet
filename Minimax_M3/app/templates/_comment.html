@@ -1,0 +1,35 @@
+{# Renders one comment and its children. Expects `node` with `.row` and `.children`. #}
+<li class="comment" id="comment-{{ node.row['id'] }}">
+  <div class="votes" data-target="comment" data-id="{{ node.row['id'] }}">
+    {% set v = comment_votes.get(node.row['id']) %}
+    <button class="up{{ ' active' if v == 1 else '' }}"   data-value="1"  aria-label="Upvote">▲</button>
+    <span class="score">{{ node.row['score'] }}</span>
+    <button class="down{{ ' active' if v == -1 else '' }}" data-value="-1" aria-label="Downvote">▼</button>
+  </div>
+  <div class="comment-body">
+    <div class="post-meta muted">
+      <b>{{ node.row['author'] }}</b> · {{ node.row['created_at'] | timeago }}
+    </div>
+    <div class="comment-text">{{ node.row['body'] }}</div>
+
+    {% if nick %}
+      <details class="reply">
+        <summary>Reply</summary>
+        <form method="post"
+              action="/r/{{ reblet }}/comments/{{ post['id'] }}/comment">
+          <input type="hidden" name="parent_id" value="{{ node.row['id'] }}">
+          <textarea name="body" rows="2" maxlength="5000" required></textarea>
+          <button type="submit">Reply</button>
+        </form>
+      </details>
+    {% endif %}
+
+    {% if node.children %}
+      <ul class="comment-list">
+        {% for child in node.children %}
+          {% include "_comment.html" %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</li>

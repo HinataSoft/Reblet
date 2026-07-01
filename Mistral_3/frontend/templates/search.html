@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Reblet - Hledání{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Hledání</h1>
+    
+    <form id="search-form" class="search-form" method="GET" action="/search" data-no-ajax="true">
+        <div class="search-input-group">
+            <input type="text" name="q" id="search-input" placeholder="Zadejte hledaný text..." value="{{ query }}" required>
+            <button type="submit" class="btn btn-primary">Hledat</button>
+        </div>
+        <div class="search-options">
+            <label>
+                <input type="radio" name="type" value="all" {% if search_type == 'all' or not search_type %}checked{% endif %}> Vše
+            </label>
+            <label>
+                <input type="radio" name="type" value="posts" {% if search_type == 'posts' %}checked{% endif %}> Jen příspěvky
+            </label>
+            <label>
+                <input type="radio" name="type" value="comments" {% if search_type == 'comments' %}checked{% endif %}> Jen komentáře
+            </label>
+        </div>
+    </form>
+
+    {% if query %}
+        <h2>Výsledky vyhledávání pro: "{{ query }}"</h2>
+        
+        {% if posts or comments %}
+            {% if posts %}
+                <section class="search-section">
+                    <h3>Příspěvky ({{ posts|length }})</h3>
+                    <div class="posts-list">
+                        {% for post in posts %}
+                            <article class="post-card" data-post-id="{{ post.id }}">
+                                <div class="post-header">
+                                    <span class="post-author">{{ post.author }}</span>
+                                    <span class="post-time">{{ post.created_at | format_datetime }}</span>
+                                </div>
+                                <h2 class="post-title">
+                                    <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+                                </h2>
+                                <div class="post-content">
+                                    <p>{{ post.content }}</p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-stats">
+                                        <span class="score {% if post.score > 0 %}positive{% elif post.score < 0 %}negative{% endif %}">
+                                            {{ post.score }}
+                                        </span>
+                                        <span class="comment-count">{{ post.comment_count }} komentářů</span>
+                                    </div>
+                                    <div class="post-actions">
+                                        <button class="btn btn-upvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="1" title="Hlasovat nahoru">
+                                            <span class="arrow">▲</span>
+                                        </button>
+                                        <button class="btn btn-downvote vote-btn" data-type="post" data-id="{{ post.id }}" data-direction="-1" title="Hlasovat dolů">
+                                            <span class="arrow">▼</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+            
+            {% if comments %}
+                <section class="search-section">
+                    <h3>Komentáře ({{ comments|length }})</h3>
+                    <div class="comments-list">
+                        {% for comment in comments %}
+                            <article class="comment search-comment" data-comment-id="{{ comment.id }}">
+                                <div class="comment-header">
+                                    <span class="comment-author">{{ comment.author }}</span>
+                                    <span class="comment-time">{{ comment.created_at | format_datetime }}</span>
+                                </div>
+                                <div class="comment-content">
+                                    <p>{{ comment.content }}</p>
+                                </div>
+                                <div class="comment-footer">
+                                    <div class="comment-stats">
+                                        <span class="score {% if comment.score > 0 %}positive{% elif comment.score < 0 %}negative{% endif %}">
+                                            {{ comment.score }}
+                                        </span>
+                                    </div>
+                                    <div class="comment-actions">
+                                        <button class="btn btn-upvote vote-btn" data-type="comment" data-id="{{ comment.id }}" data-direction="1" title="Hlasovat nahoru">
+                                            <span class="arrow">▲</span>
+                                        </button>
+                                        <button class="btn btn-downvote vote-btn" data-type="comment" data-id="{{ comment.id }}" data-direction="-1" title="Hlasovat dolů">
+                                            <span class="arrow">▼</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="search-comment-context">
+                                    <a href="/posts/{{ comment.post_id }}" class="btn btn-secondary btn-sm">
+                                        Zobrazit příspěvek
+                                    </a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <p>Nenalezeny žádné výsledky odpovídající hledání "{{ query }}".</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-options {
+        margin-top: 1rem;
+        display: flex;
+        gap: 1.5rem;
+    }
+    .search-options label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+    }
+    .search-section {
+        margin-top: 2rem;
+    }
+    .search-section h3 {
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--primary-color);
+    }
+    .search-comment {
+        margin-bottom: 1rem;
+    }
+    .search-comment-context {
+        margin-top: 0.75rem;
+    }
+    .btn-sm {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,26 @@
+# Ignore files that don't need to be in the Docker image
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+*.sqlite3
+*.db
+node_modules/
+npm-debug.log
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md
+*.md
+*.txt
+!.dockerignore
+!requirements.txt
+!*.py
+!*.html
+!*.css
+!*.js

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Reblet – front page{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>What are you rebbling about today?</h1>
+  <p class="muted">
+    A tiny Reddit-style board that lives in a single Docker container.
+    Pick a nickname, create a <em>reblet</em>, post, comment and vote.
+  </p>
+  <form class="new-reblet" method="post" action="/r/new">
+    <input name="name" placeholder="r/your-reblet-name" maxlength="24" required>
+    <button type="submit">Open</button>
+  </form>
+</section>
+
+<h2>Active reblets</h2>
+{% if reblets %}
+  <ul class="reblet-list">
+    {% for r in reblets %}
+      <li>
+        <a class="reblet-link" href="/r/{{ r['reblet'] }}">
+          <span class="reblet-name">r/{{ r['reblet'] }}</span>
+          <span class="muted">{{ r['posts'] }} post{{ '' if r['posts'] == 1 else 's' }} · last {{ r['last'] | timeago }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No reblets yet. Be the first — type a name above.</p>
+{% endif %}
+{% endblock %}
